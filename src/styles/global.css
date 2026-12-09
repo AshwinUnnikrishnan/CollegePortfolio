@@ -103,10 +103,10 @@
   }
 
   .header-nav a {
-    @apply rounded-md px-1 py-2 text-center text-sm font-medium text-muted hover:bg-card hover:text-foreground sm:px-2;
+    @apply flex min-h-11 items-center justify-center rounded-md px-1 py-2 text-center text-xs font-medium leading-tight text-muted hover:bg-card hover:text-foreground sm:px-2 sm:text-sm;
   }
 
-  .header-nav [aria-current="page"] {
+  .header-nav [aria-current] {
     @apply bg-card text-accent;
   }
 

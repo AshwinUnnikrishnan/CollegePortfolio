@@ -1,0 +1,14 @@
+---
+import InternshipContents from '../../components/InternshipContents.astro';
+import { site } from '../../data/site';
+import PageLayout from '../../layouts/PageLayout.astro';
+---
+
+<PageLayout title={`Professional Internship Portfolio | ${site.name}`}>
+  <div class="page-section">
+    <div class="mx-auto max-w-3xl">
+      <h1 class="section-title mb-7 sm:mb-9">Professional Internship Portfolio</h1>
+      <InternshipContents />
+    </div>
+  </div>
+</PageLayout>

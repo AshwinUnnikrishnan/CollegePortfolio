@@ -10,14 +10,18 @@ const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
     <a href={page()} class="wordmark" aria-label={`${site.name} home`}>{site.name}</a>
     <nav class="header-nav" aria-label="Main navigation">
       {
-        navLinks.map((link) => (
-          <a
-            href={link.href}
-            aria-current={currentPath === link.href ? 'page' : undefined}
-          >
-            {link.label}
-          </a>
-        ))
+        navLinks.map((link) => {
+          const isCurrentPage = currentPath === link.href;
+          const isParent = link.href !== page() && currentPath.startsWith(link.href);
+          return (
+            <a
+              href={link.href}
+              aria-current={isCurrentPage ? 'page' : isParent ? 'location' : undefined}
+            >
+              {link.label}
+            </a>
+          );
+        })
       }
     </nav>
     <div class="header-theme">
