@@ -12,7 +12,8 @@ const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
       {
         navLinks.map((link) => {
           const isCurrentPage = currentPath === link.href;
-          const isParent = link.href !== page() && currentPath.startsWith(link.href);
+          const sectionPath = link.sectionPath ?? link.href;
+          const isParent = sectionPath !== page() && currentPath.startsWith(sectionPath);
           return (
             <a
               href={link.href}

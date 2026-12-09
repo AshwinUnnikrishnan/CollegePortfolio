@@ -11,5 +11,8 @@ export default defineConfig({
   base,
   trailingSlash: 'always',
   output: 'static',
+  redirects: {
+    '/internship': `${base.replace(/\/$/, '')}/internship/personal-bio/`,
+  },
   integrations: [tailwind(), react()],
 });

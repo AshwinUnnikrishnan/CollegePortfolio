@@ -3,6 +3,8 @@ title: Personal Bio
 week: 1
 ---
 
-I'm a data scientist at USAA with more than six years of experience across software engineering, machine learning, and enterprise AI. My work includes reusable agent frameworks, natural-language analytics, and evaluation systems that help teams understand how models behave in production.
+I'm Ashwin Unnikrishnan, a data scientist at USAA with more than six years of experience across software engineering, machine learning, and enterprise AI. I build AI systems that help teams work with documents and business data. I also develop ways to evaluate model responses and monitor how these systems perform after launch.
 
-I started in software engineering at Qualcomm, where I led a team building test automation and data pipelines. After completing my master's in AI at Northeastern, I worked on computer vision and retrieval-augmented generation before joining USAA. I look at the business objective, operating costs, and failure modes when deciding whether to use an LLM, a traditional model, or a simpler workflow.
+I began my career at Qualcomm, where I led a seven-person team building test automation and data pipelines. I went on to earn a Master of Science in Artificial Intelligence from Northeastern University. During my internship at RaySecur, I trained computer vision models to analyze images and built a tool to detect changes in image data after deployment.
+
+I'm especially interested in what it takes to move an AI prototype into everyday use. At USAA, I work with engineering, legal, and compliance teams to review risks and prepare systems for launch. I also build monitoring tools that help teams catch problems early.
