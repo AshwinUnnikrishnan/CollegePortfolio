@@ -1,7 +1,7 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import InternshipNav from '../../components/InternshipNav.astro';
-import { site } from '../../data/site';
+import { page, site } from '../../data/site';
 import PageLayout from '../../layouts/PageLayout.astro';
 
 export async function getStaticPaths() {
@@ -14,21 +14,41 @@ interface Props {
 }
 
 const { entry } = Astro.props;
-const { title, week } = entry.data;
+const { title, week, attachment } = entry.data;
+const attachmentUrl = attachment && `${page('internship')}${attachment.file}`;
 const { Content } = await render(entry);
 ---
 
 <PageLayout title={`${title} | Professional Internship Portfolio | ${site.name}`}>
   <InternshipNav slot="subnav" currentSection={entry.id} />
   <div class="page-section">
-    <article class="mx-auto max-w-3xl">
+    <article class:list={['mx-auto', attachment?.kind === 'image' ? 'max-w-5xl' : 'max-w-3xl']}>
       <p class="mb-2 text-sm font-semibold text-accent">Week {week}</p>
       <h1 class="section-title">{title}</h1>
-      {entry.body?.trim() ? (
-        <div class="assignment-body mt-6"><Content /></div>
-      ) : (
-        <p class="mt-6 rounded-xl border border-line bg-card p-5 text-sm text-muted">This section is awaiting content.</p>
-      )}
+      <div class:list={['mt-6', attachment?.kind === 'image' && 'grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_minmax(14rem,0.75fr)] lg:gap-10']}>
+        {attachment?.kind === 'pdf' && (
+          <div class="pro-card flex flex-wrap items-center justify-between gap-4 p-4 sm:p-6">
+            <p class="font-semibold">{site.name}</p>
+            <div class="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
+              <a href={attachmentUrl} class="btn-primary" target="_blank" rel="noopener" aria-label="Open résumé PDF in a new tab">Open résumé (PDF)</a>
+              <a href={attachmentUrl} class="btn-secondary" download>Download PDF</a>
+            </div>
+          </div>
+        )}
+        {attachment?.kind === 'image' && (
+          <figure class="mx-auto w-full max-w-[20rem] md:col-start-2 md:row-start-1 md:max-w-none">
+            <img src={attachmentUrl} width={attachment.width} height={attachment.height} alt={attachment.alt} decoding="async" class="h-auto w-full rounded-lg border border-line" />
+            <figcaption class="mt-2">
+              <a href={attachmentUrl} class="text-link" target="_blank" rel="noopener" aria-label="Open the full-size infographic in a new tab">Open the full-size infographic</a>
+            </figcaption>
+          </figure>
+        )}
+        {entry.body?.trim() ? (
+          <div class:list={['assignment-body', attachment?.kind === 'image' && 'min-w-0 md:col-start-1 md:row-start-1']}><Content /></div>
+        ) : !attachment && (
+          <p class="rounded-xl border border-line bg-card p-5 text-sm text-muted">This section is awaiting content.</p>
+        )}
+      </div>
     </article>
   </div>
 </PageLayout>

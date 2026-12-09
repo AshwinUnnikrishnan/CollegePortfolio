@@ -7,6 +7,16 @@ export const collections = {
     schema: z.object({
       title: z.string(),
       week: z.number().int().positive(),
+      attachment: z.discriminatedUnion('kind', [
+        z.object({ kind: z.literal('pdf'), file: z.string() }),
+        z.object({
+          kind: z.literal('image'),
+          file: z.string(),
+          alt: z.string(),
+          width: z.number().int().positive(),
+          height: z.number().int().positive(),
+        }),
+      ]).optional(),
     }),
   }),
 };
