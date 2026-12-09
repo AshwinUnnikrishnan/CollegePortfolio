@@ -1,0 +1,17 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  documentName: string;
+}
+
+const { href, title, documentName } = Astro.props;
+---
+
+<div class="pro-card flex flex-wrap items-center justify-between gap-4 p-4 sm:p-6">
+  <p class="font-semibold">{title}</p>
+  <div class="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
+    <a href={href} class="btn-primary" target="_blank" rel="noopener" aria-label={`Open ${documentName} PDF in a new tab`}>Open {documentName} (PDF)</a>
+    <a href={href} class="btn-secondary" download>Download PDF</a>
+  </div>
+</div>

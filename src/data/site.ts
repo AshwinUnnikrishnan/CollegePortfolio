@@ -34,6 +34,7 @@ export const navLinks = [
   { label: 'Skills', href: page('skills') },
   { label: 'Education', href: page('education') },
   { label: 'Internship Portfolio', href: page('internship/personal-bio'), sectionPath: page('internship') },
+  { label: 'Weekly Journal', href: page('weekly-journal') },
   { label: 'About', href: page('about') },
   { label: 'Contact', href: page('contact') },
 ];

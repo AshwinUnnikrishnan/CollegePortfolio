@@ -1,5 +1,6 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
+import DocumentLinks from '../../components/DocumentLinks.astro';
 import InternshipNav from '../../components/InternshipNav.astro';
 import { page, site } from '../../data/site';
 import PageLayout from '../../layouts/PageLayout.astro';
@@ -26,14 +27,8 @@ const { Content } = await render(entry);
       <p class="mb-2 text-sm font-semibold text-accent">Week {week}</p>
       <h1 class="section-title">{title}</h1>
       <div class:list={['mt-6', attachment?.kind === 'image' && 'grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_minmax(14rem,0.75fr)] lg:gap-10']}>
-        {attachment?.kind === 'pdf' && (
-          <div class="pro-card flex flex-wrap items-center justify-between gap-4 p-4 sm:p-6">
-            <p class="font-semibold">{site.name}</p>
-            <div class="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
-              <a href={attachmentUrl} class="btn-primary" target="_blank" rel="noopener" aria-label="Open résumé PDF in a new tab">Open résumé (PDF)</a>
-              <a href={attachmentUrl} class="btn-secondary" download>Download PDF</a>
-            </div>
-          </div>
+        {attachment?.kind === 'pdf' && attachmentUrl && (
+          <DocumentLinks href={attachmentUrl} title={site.name} documentName="résumé" />
         )}
         {attachment?.kind === 'image' && (
           <figure class="mx-auto w-full max-w-[20rem] md:col-start-2 md:row-start-1 md:max-w-none">

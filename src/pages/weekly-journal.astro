@@ -1,0 +1,14 @@
+---
+import DocumentLinks from '../components/DocumentLinks.astro';
+import { page, site } from '../data/site';
+import PageLayout from '../layouts/PageLayout.astro';
+---
+
+<PageLayout title={`Weekly Journal | ${site.name}`} description="Professional internship journal for Weeks 3 through 15.">
+  <section class="page-section">
+    <div class="mx-auto max-w-3xl">
+      <h1 class="section-title mb-6">Weekly Journal</h1>
+      <DocumentLinks href={`${page()}weekly-journal.pdf`} title="Internship Weeks 3–15" documentName="weekly journal" />
+    </div>
+  </section>
+</PageLayout>
