@@ -65,4 +65,29 @@ const { Content } = await render(entry);
   .assignment-body :global(a) {
     @apply font-medium text-accent underline underline-offset-4;
   }
+
+  .assignment-body :global(table) {
+    @apply w-full border-collapse text-sm leading-snug;
+  }
+
+  .assignment-body :global(caption) {
+    @apply pb-3 text-left text-base;
+  }
+
+  .assignment-body :global(thead), .assignment-body :global(tbody) {
+    @apply border-y border-line;
+  }
+
+  .assignment-body :global(th), .assignment-body :global(td) {
+    @apply px-1.5 py-2 text-left align-top sm:px-3;
+  }
+
+  .assignment-body :global(th[scope='rowgroup']) {
+    @apply w-[30%] font-medium;
+  }
+
+  .assignment-body :global(th[scope='col']:nth-last-child(-n+2)),
+  .assignment-body :global(td:nth-last-child(-n+2)) {
+    @apply whitespace-nowrap text-right tabular-nums;
+  }
 </style>
