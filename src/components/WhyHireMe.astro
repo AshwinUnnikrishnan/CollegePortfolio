@@ -1,0 +1,22 @@
+---
+import { page, site } from '../data/site';
+---
+
+<section class="page-section">
+  <div class="mx-auto max-w-5xl">
+    <h1 class="section-title">Why hire me</h1>
+    <p class="section-subtitle mb-6">A quick case for working together</p>
+
+    <div class="pro-card p-5 sm:p-6">
+      <p class="text-sm leading-relaxed text-muted sm:text-base">{site.whyHireMe}</p>
+    </div>
+
+    <div class="mt-6 flex flex-wrap gap-2">
+      <a href={site.resumeUrl} class="btn-primary">
+        View résumé
+      </a>
+      <a href={page('contact')} class="btn-secondary">Contact</a>
+      <a href={page('about')} class="btn-secondary">About</a>
+    </div>
+  </div>
+</section>

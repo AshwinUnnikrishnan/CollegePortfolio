@@ -1,0 +1,9 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import About from '../components/About.astro';
+import { site } from '../data/site';
+---
+
+<PageLayout title={`About | ${site.name}`} description={site.bio.slice(0, 160)}>
+  <About />
+</PageLayout>

@@ -1,0 +1,9 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import Projects from '../components/Projects.astro';
+import { site } from '../data/site';
+---
+
+<PageLayout title={`Projects | ${site.name}`} description="Portfolio of ML, GenAI, computer vision, and data science projects.">
+  <Projects />
+</PageLayout>

@@ -1,0 +1,27 @@
+---
+import { navLinks, page, site } from '../data/site';
+import ThemeToggle from '../islands/ThemeToggle';
+
+const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
+---
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href={page()} class="wordmark" aria-label={`${site.name} home`}>{site.name}</a>
+    <nav class="header-nav" aria-label="Main navigation">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            aria-current={currentPath === link.href ? 'page' : undefined}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+    <div class="header-theme">
+      <ThemeToggle client:load />
+    </div>
+  </div>
+</header>

@@ -1,0 +1,29 @@
+---
+import { experience } from '../data/experience';
+---
+
+<section id="experience" class="page-section">
+  <div class="mx-auto max-w-5xl">
+    <h1 class="section-title">Experience</h1>
+    <div class="mt-7 border-t border-line">
+      {experience.map((job) => (
+        <article class="career-row">
+          <div>
+            <h2 class="text-lg font-semibold">{job.company}</h2>
+            <p class="mt-1 text-sm font-medium">{job.role}</p>
+            <p class="mt-1 text-sm text-muted">{job.period}</p>
+            <p class="text-sm text-muted">{job.location}</p>
+          </div>
+          <div>
+            <p class="text-sm font-medium text-accent">{job.tags}</p>
+            {job.highlights.length > 0 && (
+              <ul class="experience-highlights">
+                {job.highlights.map((item) => <li>{item}</li>)}
+              </ul>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

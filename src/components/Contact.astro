@@ -1,0 +1,51 @@
+---
+import { site } from '../data/site';
+---
+
+<section id="contact" class="page-section">
+  <div class="mx-auto max-w-5xl">
+    <h1 class="section-title">Contact</h1>
+    <p class="section-subtitle mb-6">Opportunities, collaborations, or questions</p>
+    <div class="pro-card grid gap-6 p-5 sm:grid-cols-2">
+      <div class="space-y-3 text-sm">
+        <div>
+          <p class="text-xs text-muted">Email</p>
+          <a href={`mailto:${site.email}`} class="[overflow-wrap:anywhere] text-foreground underline-offset-2 hover:underline">{site.email}</a>
+        </div>
+        <div>
+          <p class="text-xs text-muted">GitHub</p>
+          <a href={site.github} target="_blank" rel="noopener noreferrer" class="[overflow-wrap:anywhere] text-foreground underline-offset-2 hover:underline">
+            github.com/AshwinUnnikrishnan
+          </a>
+        </div>
+        <div>
+          <p class="text-xs text-muted">LinkedIn</p>
+          <a href={site.linkedin} target="_blank" rel="noopener noreferrer" class="[overflow-wrap:anywhere] text-foreground underline-offset-2 hover:underline">
+            linkedin.com/in/ashwin-unnikrishnan
+          </a>
+        </div>
+      </div>
+      <form action={site.formEndpoint} method="POST" class="space-y-3">
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_subject" value="Portfolio Contact" />
+        <label class="form-field">
+          <span>Full name</span>
+          <input type="text" name="fullname" autocomplete="name" required />
+        </label>
+        <label class="form-field">
+          <span>Email address</span>
+          <input type="email" name="email" autocomplete="email" required />
+        </label>
+        <label class="form-field">
+          <span>Subject (optional)</span>
+          <input type="text" name="subject" />
+        </label>
+        <label class="form-field">
+          <span>Message</span>
+          <textarea name="msg" rows="4" required></textarea>
+        </label>
+        <button type="submit" class="btn-primary">Send</button>
+      </form>
+    </div>
+  </div>
+</section>

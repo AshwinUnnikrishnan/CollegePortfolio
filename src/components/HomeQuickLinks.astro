@@ -1,0 +1,33 @@
+---
+import { usaaWork } from '../data/experience';
+import { featuredApps } from '../data/projects';
+import { page } from '../data/site';
+---
+
+<section class="page-section pt-0" aria-labelledby="selected-work">
+  <div class="mx-auto max-w-5xl">
+    <div class="work-heading">
+      <h2 id="selected-work" class="section-title">Selected work at USAA</h2>
+      <a href={page('experience')} class="text-link">Full experience <span aria-hidden="true">↗</span></a>
+    </div>
+    <ul class="work-list">
+      {usaaWork.map(({ title, detail }) => (
+        <li>
+          <h3 class="mb-2 text-base font-semibold">{title}</h3>
+          <p class="text-sm text-muted">{detail}</p>
+        </li>
+      ))}
+    </ul>
+    <div class="home-project">
+      <div>
+        <h2 class="text-lg font-semibold">Personal apps</h2>
+        <ul class="mt-2 flex flex-wrap gap-x-5 gap-y-2">
+          {featuredApps.map(({ title, url }) => (
+            <li><a href={url} class="text-link">{title} <span aria-hidden="true">↗</span></a></li>
+          ))}
+        </ul>
+      </div>
+      <a href={page('projects')} class="text-link shrink-0">View projects <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>

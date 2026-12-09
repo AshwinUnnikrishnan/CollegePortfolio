@@ -1,0 +1,23 @@
+---
+import { education } from '../data/education';
+---
+
+<section id="education" class="page-section">
+  <div class="mx-auto max-w-5xl">
+    <h1 class="section-title">Education</h1>
+    <div class="mt-7 border-t border-line">
+      {education.map((edu) => (
+        <article class="career-row">
+          <div>
+            <h2 class="text-lg font-semibold">{edu.school}</h2>
+            <p class="mt-1 text-sm text-muted">{edu.location}</p>
+          </div>
+          <div>
+            <p class="font-medium">{edu.degree}</p>
+            <p class="mt-1 text-sm text-muted">{edu.date} · GPA {edu.gpa}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import { featuredApps, projects } from '../data/projects';
+---
+
+<section id="projects" class="page-section">
+  <div class="mx-auto max-w-5xl">
+    <h1 class="section-title">Projects</h1>
+    <section class="mt-7" aria-labelledby="featured-apps">
+      <h2 id="featured-apps" class="text-lg font-semibold">Featured apps</h2>
+      <div class="mt-3 space-y-3">
+        {featuredApps.map((app) => (
+          <article class="home-project">
+            <div>
+              <h3 class="text-lg font-semibold">{app.title}</h3>
+              <p class="mt-2 max-w-2xl text-sm text-muted">{app.description}</p>
+            </div>
+            <a href={app.url} class="text-link shrink-0" aria-label={`Open ${app.title}`}>
+              Open app <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+        ))}
+      </div>
+    </section>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {projects.map((project) => (
+        <article class="pro-card overflow-hidden">
+          <Image
+            src={project.image}
+            alt=""
+            class="aspect-[2/1] w-full border-b border-line object-cover"
+            widths={[360, 640]}
+            sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 330px"
+          />
+          <div class="p-4">
+            <h2 class="font-semibold">{project.title}</h2>
+            <p class="mt-1 text-sm text-muted">{project.description}</p>
+            {project.link && (
+              <a href={project.link} class="text-link mt-3 inline-block" aria-label={`${project.title} on GitHub`}>
+                GitHub <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

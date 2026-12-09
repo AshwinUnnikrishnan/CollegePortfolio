@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import { page, site } from '../data/site';
+import profilePic from '../assets/profile_pic.png';
+---
+
+<section class="page-section">
+  <div class="hero-layout mx-auto max-w-5xl">
+    <div class="hero-copy">
+      <p class="hero-role">{site.title} at USAA</p>
+      <h1>{site.name}</h1>
+      <p class="hero-description">{site.tagline}</p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href={page('experience')} class="btn-primary">Explore my work</a>
+        <a href={site.resumeUrl} class="btn-secondary">View résumé</a>
+      </div>
+    </div>
+    <Image
+      src={profilePic}
+      alt={site.name}
+      class="hero-portrait"
+      widths={[220, 320, 640]}
+      sizes="(max-width: 640px) 144px, 320px"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
+</section>

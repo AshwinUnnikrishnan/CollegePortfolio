@@ -1,0 +1,9 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import Contact from '../components/Contact.astro';
+import { site } from '../data/site';
+---
+
+<PageLayout title={`Contact | ${site.name}`} description="Get in touch for opportunities, collaborations, or questions.">
+  <Contact />
+</PageLayout>

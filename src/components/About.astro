@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import { site } from '../data/site';
+import profilePic from '../assets/profile_pic.png';
+
+const paragraphs = site.bio.split('\n\n');
+---
+
+<section id="about" class="page-section">
+  <div class="mx-auto max-w-5xl">
+    <h1 class="section-title">About</h1>
+
+    <div class="about-intro">
+      <Image
+        src={profilePic}
+        alt={site.name}
+        class="about-portrait"
+        widths={[280, 360, 640]}
+        sizes="(min-width: 850px) 320px, (min-width: 768px) 38vw, 280px"
+        loading="eager"
+      />
+      <div class="about-copy">
+        <h2 class="text-2xl font-semibold tracking-tight">{site.name}</h2>
+        <p class="mt-1 text-sm font-semibold text-accent">{site.title}</p>
+        <div class="mt-4 space-y-4 text-muted">
+          {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+        <p class="mt-5 text-sm text-muted">
+          <strong class="text-foreground">Focus</strong> · {site.focus}
+        </p>
+      </div>
+    </div>
+
+    <section class="career-row mt-7 border-t border-line">
+      <h2 class="text-lg font-semibold">What I bring to a team</h2>
+      <ul class="list-disc space-y-2 pl-5 text-muted">
+        {site.teamValue.map((point) => <li>{point}</li>)}
+      </ul>
+    </section>
+
+    <section class="career-row">
+      <h2 class="text-lg font-semibold">Beyond work</h2>
+      <p class="text-muted">{site.beyondWork}</p>
+    </section>
+  </div>
+</section>

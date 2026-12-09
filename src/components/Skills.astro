@@ -1,0 +1,19 @@
+---
+import { skills } from '../data/skills';
+---
+
+<section id="skills" class="page-section">
+  <div class="mx-auto max-w-5xl">
+    <h1 class="section-title">Skills</h1>
+    <div class="mt-7 border-t border-line">
+      {skills.map(({ category, tools }) => (
+        <section class="career-row">
+          <h2 class="text-lg font-semibold">{category}</h2>
+          <ul class="flex flex-wrap content-start gap-2" role="list">
+            {tools.map((tool) => <li class="skill-pill">{tool}</li>)}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </div>
+</section>
