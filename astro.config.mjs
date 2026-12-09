@@ -12,6 +12,8 @@ export default defineConfig({
   base,
   trailingSlash: 'always',
   output: 'static',
+  // Keep page styles available when GitHub Pages replaces a deployment.
+  build: { inlineStylesheets: 'always' },
   redirects: {
     '/internship': `${internshipPath}/personal-bio/`,
     '/internship/professional-portfolio-development': `${internshipPath}/market-survey-development/`,
