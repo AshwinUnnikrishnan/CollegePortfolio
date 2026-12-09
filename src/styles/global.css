@@ -102,12 +102,16 @@
     @apply col-span-2 mt-2 grid grid-cols-4 gap-1 border-t border-line pt-2 lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:mt-0 lg:flex lg:justify-center lg:border-0 lg:pt-0;
   }
 
-  .header-nav a {
+  .header-nav a, .internship-nav a {
     @apply flex min-h-11 items-center justify-center rounded-md px-1 py-2 text-center text-xs font-medium leading-tight text-muted hover:bg-card hover:text-foreground sm:px-2 sm:text-sm;
   }
 
-  .header-nav [aria-current] {
+  .header-nav [aria-current], .internship-nav [aria-current] {
     @apply bg-card text-accent;
+  }
+
+  .internship-nav a {
+    @apply whitespace-nowrap md:px-4;
   }
 
   .hero-layout {

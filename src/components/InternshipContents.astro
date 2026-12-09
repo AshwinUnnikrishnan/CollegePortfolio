@@ -2,11 +2,6 @@
 import { getCollection } from 'astro:content';
 import { page } from '../data/site';
 
-interface Props {
-  currentSection?: string;
-}
-
-const { currentSection } = Astro.props;
 const sections = (await getCollection('internship')).sort((a, b) => a.data.week - b.data.week);
 ---
 
@@ -17,8 +12,7 @@ const sections = (await getCollection('internship')).sort((a, b) => a.data.week 
       <li class="first:rounded-t-xl last:rounded-b-xl">
         <a
           href={page(`internship/${id}`)}
-          aria-current={id === currentSection ? 'page' : undefined}
-          class="grid min-h-12 grid-cols-[4.5rem_minmax(0,1fr)] items-baseline gap-2 rounded-[inherit] px-3 py-3 text-sm font-semibold hover:bg-card aria-[current=page]:bg-card aria-[current=page]:text-accent sm:px-4"
+          class="grid min-h-12 grid-cols-[4.5rem_minmax(0,1fr)] items-baseline gap-2 rounded-[inherit] px-3 py-3 text-sm font-semibold hover:bg-card sm:px-4"
         >
           <span class="font-medium tabular-nums text-muted">Week {data.week}</span>
           <span>{data.title}</span>

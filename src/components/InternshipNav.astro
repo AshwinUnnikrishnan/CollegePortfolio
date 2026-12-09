@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import { page } from '../data/site';
+
+interface Props {
+  currentSection?: string;
+}
+
+const { currentSection } = Astro.props;
+const sections = (await getCollection('internship')).sort((a, b) => a.data.week - b.data.week);
+---
+
+<nav class="border-b border-line" aria-label="Internship weeks">
+  <div class="internship-nav mx-auto grid max-w-[67rem] grid-cols-4 gap-1 px-4 py-2 sm:grid-cols-8 sm:px-6 md:flex md:justify-center">
+    {sections.map(({ id, data: { week, title } }) => (
+      <a
+        href={page(`internship/${id}`)}
+        aria-current={id === currentSection ? 'page' : undefined}
+        aria-label={`Week ${week}, ${title}`}
+        title={title}
+      >
+        Week {week}
+      </a>
+    ))}
+  </div>
+</nav>

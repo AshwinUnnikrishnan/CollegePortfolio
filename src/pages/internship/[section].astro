@@ -1,7 +1,7 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
-import InternshipContents from '../../components/InternshipContents.astro';
-import { page, site } from '../../data/site';
+import InternshipNav from '../../components/InternshipNav.astro';
+import { site } from '../../data/site';
 import PageLayout from '../../layouts/PageLayout.astro';
 
 export async function getStaticPaths() {
@@ -19,28 +19,27 @@ const { Content } = await render(entry);
 ---
 
 <PageLayout title={`${title} | Professional Internship Portfolio | ${site.name}`}>
+  <InternshipNav slot="subnav" currentSection={entry.id} />
   <div class="page-section">
-    <div class="mx-auto max-w-5xl">
-      <a href={page('internship')} class="text-link"><span aria-hidden="true">← </span>Internship Portfolio</a>
-      <div class="mt-5 grid items-start gap-9 lg:grid-cols-[minmax(0,1fr)_21rem] lg:gap-10">
-        <article>
-          <p class="mb-2 text-sm font-semibold text-accent">Week {week}</p>
-          <h1 class="section-title">{title}</h1>
-          {entry.body?.trim() ? (
-            <div class="assignment-body mt-6"><Content /></div>
-          ) : (
-            <p class="mt-6 rounded-xl border border-line bg-card p-5 text-sm text-muted">This section is awaiting content.</p>
-          )}
-        </article>
-        <InternshipContents currentSection={entry.id} />
-      </div>
-    </div>
+    <article class="mx-auto max-w-3xl">
+      <p class="mb-2 text-sm font-semibold text-accent">Week {week}</p>
+      <h1 class="section-title">{title}</h1>
+      {entry.body?.trim() ? (
+        <div class="assignment-body mt-6"><Content /></div>
+      ) : (
+        <p class="mt-6 rounded-xl border border-line bg-card p-5 text-sm text-muted">This section is awaiting content.</p>
+      )}
+    </article>
   </div>
 </PageLayout>
 
 <style>
   .assignment-body {
-    @apply space-y-4 break-words;
+    @apply max-w-[72ch] break-words;
+  }
+
+  .assignment-body > :global(* + *) {
+    @apply mt-4;
   }
 
   .assignment-body :global(h2) {
